@@ -499,11 +499,31 @@ function debounce(func, wait) {
     };
 }
 
-// Parallax effect for hero section
+// Parallax effect for hero content
 window.addEventListener('scroll', debounce(function() {
     const scrolled = window.scrollY;
-    const hero = document.querySelector('.hero');
-    if (hero && scrolled < window.innerHeight) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent && scrolled < window.innerHeight) {
+        heroContent.style.transform = `translateY(${scrolled * 0.4}px)`;
+        heroContent.style.opacity = 1 - (scrolled / window.innerHeight);
     }
 }, 10));
+
+// Interactive Card Glow Effect
+function initCardGlow() {
+    const cards = document.querySelectorAll('.stat-card, .product-card, .benefit-card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    initCardGlow();
+});
